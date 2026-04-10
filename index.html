@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Alocação de Memória</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h1>Simulador de Alocação de Memória</h1>
+          <div class="status-text" id="statusMsg">Pronto para simular.</div>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Total Memória</span
+            ><span class="stat-value" id="statTotal">390 kb</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Espaço Livre</span
+            ><span class="stat-value" id="statLivre">230 kb</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Blocos</span
+            ><span class="stat-value" id="statBlocos">6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-area">
+        <div class="memory-track" id="memoryTrack"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <label>Tamanho do Processo (kb)</label>
+          <input type="range" id="sizeRange" min="1" max="150" value="30" />
+          <input type="number" id="sizeInput" min="1" max="150" value="30" />
+        </div>
+        <div class="control-group" style="flex: 0; min-width: auto">
+          <label>Algoritmo</label>
+          <select id="algoSelect">
+            <option value="first">First-Fit</option>
+            <option value="next">Next-Fit</option>
+            <option value="best">Best-Fit</option>
+            <option value="worst">Worst-Fit</option>
+            <option value="quick">Quick-Fit</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="buttons-row">
+        <button class="btn-alocar" onclick="alocar()">Alocar</button>
+        <button class="btn-resetar" onclick="resetar()">Resetar</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
